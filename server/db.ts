@@ -78,7 +78,16 @@ export function createRegistrationStore(path: string): RegistrationStore {
   db.exec(SCHEMA)
 
   // Preparadas una sola vez, no por peticion.
-  const insertStatement = db.query<RegistrationRow, NewRegistration>(`
+  // bun:sqlite exige el prefijo $ en los parametros nombrados.
+  type InsertParams = {
+    $email: string
+    $emailNorm: string
+    $fullName: string
+    $shirtSize: ShirtSize
+    $ipHash: string | null
+  }
+
+  const insertStatement = db.query<RegistrationRow, InsertParams>(`
     INSERT INTO registrations (email, email_norm, full_name, shirt_size, ip_hash)
     VALUES ($email, $emailNorm, $fullName, $shirtSize, $ipHash)
     RETURNING id, email, full_name, shirt_size, created_at
@@ -104,7 +113,13 @@ export function createRegistrationStore(path: string): RegistrationStore {
   return {
     db,
     insertRegistration(row) {
-      const inserted = insertStatement.get(row)
+      const inserted = insertStatement.get({
+        $email: row.email,
+        $emailNorm: row.emailNorm,
+        $fullName: row.fullName,
+        $shirtSize: row.shirtSize,
+        $ipHash: row.ipHash,
+      })
       if (inserted === null) {
         throw new Error('El INSERT no devolvio ninguna fila')
       }
