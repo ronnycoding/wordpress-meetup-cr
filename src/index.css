@@ -10,6 +10,8 @@
   /* Morado mas oscuro que --accent: texto blanco encima llega a 7:1 */
   --btn-bg: #7c1fd1;
   --btn-fg: #fff;
+  /* --accent sobre fondo claro se queda en 4.17:1; este llega a 7:1 */
+  --link: #7c1fd1;
   --accent-border: rgba(170, 59, 255, 0.5);
   --social-bg: rgba(244, 243, 236, 0.5);
   --shadow:
@@ -47,6 +49,7 @@
     /* En oscuro se invierte: texto oscuro sobre el morado claro, 6.8:1 */
     --btn-bg: #c084fc;
     --btn-fg: #16171d;
+    --link: #c084fc;
     --accent-border: rgba(192, 132, 252, 0.5);
     --social-bg: rgba(47, 48, 58, 0.5);
     --shadow:

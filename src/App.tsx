@@ -8,7 +8,7 @@ function App() {
   const form = useRegistrationForm()
 
   return (
-    <section id="center">
+    <main id="center">
       <div className="intro">
         <h1>Registro al meetup</h1>
         <p>
@@ -36,7 +36,7 @@ function App() {
           onRegisterAnother={form.resetForm}
         />
       )}
-    </section>
+    </main>
   )
 }
 
