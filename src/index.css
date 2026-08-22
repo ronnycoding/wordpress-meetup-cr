@@ -6,6 +6,10 @@
   --code-bg: #f4f3ec;
   --accent: #aa3bff;
   --accent-bg: rgba(170, 59, 255, 0.1);
+  --error: #c8102e;
+  /* Morado mas oscuro que --accent: texto blanco encima llega a 7:1 */
+  --btn-bg: #7c1fd1;
+  --btn-fg: #fff;
   --accent-border: rgba(170, 59, 255, 0.5);
   --social-bg: rgba(244, 243, 236, 0.5);
   --shadow:
@@ -39,6 +43,10 @@
     --code-bg: #1f2028;
     --accent: #c084fc;
     --accent-bg: rgba(192, 132, 252, 0.15);
+    --error: #ff8189;
+    /* En oscuro se invierte: texto oscuro sobre el morado claro, 6.8:1 */
+    --btn-bg: #c084fc;
+    --btn-fg: #16171d;
     --accent-border: rgba(192, 132, 252, 0.5);
     --social-bg: rgba(47, 48, 58, 0.5);
     --shadow:
