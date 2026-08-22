@@ -1,17 +1,11 @@
-import { useState } from 'react'
 import { RegistrationForm } from './features/registration/RegistrationForm.tsx'
-import type { RegistrationFormValues } from './features/registration/RegistrationForm.tsx'
+import { SuccessPanel } from './features/registration/SuccessPanel.tsx'
+import { useRegistrationForm } from './features/registration/useRegistrationForm.ts'
 import './App.css'
 import './features/registration/registration.css'
 
-const EMPTY_VALUES: RegistrationFormValues = {
-  email: '',
-  fullName: '',
-  shirtSize: '',
-}
-
 function App() {
-  const [values, setValues] = useState<RegistrationFormValues>(EMPTY_VALUES)
+  const form = useRegistrationForm()
 
   return (
     <section id="center">
@@ -23,17 +17,22 @@ function App() {
         </p>
       </div>
 
-      <RegistrationForm
-        values={values}
-        errors={{}}
-        formError={null}
-        isSubmitting={false}
-        onChange={(field, value) =>
-          setValues((current) => ({ ...current, [field]: value }))
-        }
-        onBlur={() => {}}
-        onSubmit={(event) => event.preventDefault()}
-      />
+      {form.submittedRegistration === null ? (
+        <RegistrationForm
+          values={form.values}
+          errors={form.errors}
+          formError={form.formError}
+          isSubmitting={form.isSubmitting}
+          onChange={form.handleChange}
+          onBlur={form.handleBlur}
+          onSubmit={form.handleSubmit}
+        />
+      ) : (
+        <SuccessPanel
+          registration={form.submittedRegistration}
+          onRegisterAnother={form.resetForm}
+        />
+      )}
     </section>
   )
 }
