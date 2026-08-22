@@ -5,7 +5,12 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
+    "dev:server": "bun --watch server/index.ts",
+    "dev:all": "trap 'kill 0' EXIT; bun run dev:server & bun run dev",
     "build": "tsc -b && vite build",
+    "start": "NODE_ENV=production bun server/index.ts",
+    "test": "bun test",
+    "test:watch": "bun test --watch",
     "lint": "oxlint",
     "preview": "vite preview"
   },
@@ -14,6 +19,7 @@
     "react-dom": "^19.2.8"
   },
   "devDependencies": {
+    "@types/bun": "^1.4.0",
     "@types/node": "^24.13.3",
     "@types/react": "^19.2.17",
     "@types/react-dom": "^19.2.3",
