@@ -23,6 +23,9 @@ function App() {
           errors={form.errors}
           formError={form.formError}
           isSubmitting={form.isSubmitting}
+          consentAccepted={form.consentAccepted}
+          consentError={form.consentError}
+          onConsentChange={form.handleConsentChange}
           onChange={form.handleChange}
           onBlur={form.handleBlur}
           onSubmit={form.handleSubmit}

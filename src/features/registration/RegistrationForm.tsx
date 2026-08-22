@@ -1,6 +1,7 @@
 import type { FormEvent } from 'react'
 import { SHIRT_SIZES, SHIRT_SIZE_LABELS } from '../../shared/registration.ts'
 import type { FieldErrors, ShirtSize } from '../../shared/registration.ts'
+import { PrivacyNotice } from './PrivacyNotice.tsx'
 
 /**
  * Los valores del formulario admiten talla vacia (estado inicial);
@@ -17,6 +18,9 @@ export type RegistrationFormProps = {
   errors: FieldErrors
   formError: string | null
   isSubmitting: boolean
+  consentAccepted: boolean
+  consentError: string | null
+  onConsentChange: (accepted: boolean) => void
   onChange: (field: keyof RegistrationFormValues, value: string) => void
   onBlur: (field: keyof RegistrationFormValues) => void
   onSubmit: (event: FormEvent<HTMLFormElement>) => void
@@ -31,6 +35,9 @@ export function RegistrationForm({
   errors,
   formError,
   isSubmitting,
+  consentAccepted,
+  consentError,
+  onConsentChange,
   onChange,
   onBlur,
   onSubmit,
@@ -115,6 +122,12 @@ export function RegistrationForm({
           </p>
         )}
       </fieldset>
+
+      <PrivacyNotice
+        accepted={consentAccepted}
+        error={consentError}
+        onToggle={onConsentChange}
+      />
 
       {/* Los errores de formulario se anuncian sin robar el foco. */}
       <div className="form-status" role="status" aria-live="polite">

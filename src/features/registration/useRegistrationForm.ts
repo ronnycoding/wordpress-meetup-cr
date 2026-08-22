@@ -33,6 +33,8 @@ export function useRegistrationForm() {
     new Set(),
   )
   const [errors, setErrors] = useState<FieldErrors>({})
+  const [consentAccepted, setConsentAccepted] = useState(false)
+  const [consentError, setConsentError] = useState<string | null>(null)
   const [formError, setFormError] = useState<string | null>(null)
   const [isSubmitting, setIsSubmitting] = useState(false)
   const [submittedRegistration, setSubmittedRegistration] =
@@ -68,6 +70,14 @@ export function useRegistrationForm() {
       event.preventDefault()
       // Doble clic rapido: el segundo envio se ignora.
       if (isSubmitting) return
+
+      // El consentimiento se valida aparte: no es un dato que se guarde,
+      // es la condicion para poder guardar los demas.
+      if (!consentAccepted) {
+        setConsentError('Necesitamos tu confirmacion para guardar estos datos.')
+        setFormError('Revisa los datos marcados antes de enviar.')
+        return
+      }
 
       const validated = validateRegistration(values)
       if (!validated.ok) {
@@ -113,13 +123,20 @@ export function useRegistrationForm() {
           setFormError(result.error.message)
       }
     },
-    [isSubmitting, values],
+    [consentAccepted, isSubmitting, values],
   )
+
+  const handleConsentChange = useCallback((accepted: boolean) => {
+    setConsentAccepted(accepted)
+    if (accepted) setConsentError(null)
+  }, [])
 
   const resetForm = useCallback(() => {
     abortRef.current?.abort()
     abortRef.current = null
     setValues(EMPTY_VALUES)
+    setConsentAccepted(false)
+    setConsentError(null)
     setTouched(new Set())
     setErrors({})
     setFormError(null)
@@ -130,10 +147,13 @@ export function useRegistrationForm() {
   return {
     values,
     errors,
+    consentAccepted,
+    consentError,
     formError,
     isSubmitting,
     submittedRegistration,
     handleChange,
+    handleConsentChange,
     handleBlur,
     handleSubmit,
     resetForm,
